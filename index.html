@@ -108,12 +108,73 @@
 <p class="intro">Claude'un oyunda yaptığı her işin kaydı: <b>ne yapıldı</b>, <b>ne yapılamadı</b> ve <b>neler kullanıldı</b>. Her kayıt oyunun içinden çekilmiş fotoğraf ve videolarla. En yeni kayıt en üstte.</p>
 
 <nav class="tags">
+  <a href="#k6">16.12 · İki makineli test</a>
   <a href="#k5">16.12 · Playtest düzeltmeleri</a>
   <a href="#k4">16.12 · Lobi ve yükleme ekranı</a>
   <a href="#k3">16.12 · Arayüz ve menü odası</a>
   <a href="#k2">16.12 · Karakter, kayma, emote</a>
   <a href="#k1">15.12 · Asansörsüz kuyu</a>
 </nav>
+
+<!-- ============ KAYIT 6 ============ -->
+<section class="board" id="k6"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 6</span><span>16.12.2026 · 23:10</span></div>
+  <h2>İki bilgisayarla ilk test: renkler, düşme, oyuncak kamp</h2>
+  <p class="lede">Sıraç arkadaşıyla iki ayrı bilgisayarda oynadı. Lobi, HAZIR damgası ve kuyuya birlikte inmek çalıştı. Çıkan sorunlar ve yapılanlar aşağıda.</p>
+
+  <h3>1 · Herkes birbirini yanlış renkte görüyordu</h3>
+  <p>Sıraç turuncu seçmişti ama arkadaşı onu mavi görüyordu, mor seçen arkadaş da sarı görünüyordu. Sebep: uzaktaki oyuncunun rengi lobiye katıldığı anda bir kez boyanıyordu, o anda henüz kimse renk seçmemiş oluyordu. Artık her oyuncunun rengi yarım saniyede bir lobiden okunuyor ve değişince yeniden boyanıyor. Ekrandaki ekip noktaları da sabit turuncu yerine herkesin kendi renginde.</p>
+
+  <h3>2 · Kayma daha sık, sonunda yere düşüyorsun</h3>
+  <p>Buzda 0,6 saniye koşup sert durunca ya da dönünce beşte üç ihtimalle ayağın kayıyor. Önce yarım saniye çırpınıyorsun, sonra sırtüstü buza düşüyorsun: kamera aşağı iniyor, gökyüzüne bakıyorsun, yere çarpma sesi geliyor, ardından kalkıyorsun. İki kayma arasında en az 8 saniye var. Düştüğün diğer oyunculara da gidiyor, onların ekranında karakterin sırtüstü yere seriliyor.</p>
+  <div class="shots">
+    <figure><img src="media/k6_dusme_fp.jpg" alt="Birinci şahıs"><figcaption>Düşen oyuncunun gözünden: sırtüstü gökyüzüne bakıyor.</figcaption></figure>
+    <figure><img src="media/k6_dusme_uzak.jpg" alt="Uzak oyuncu"><figcaption>Arkadaşının ekranında: Kaşif buzda sırtüstü.</figcaption></figure>
+  </div>
+
+  <h3>3 · El sallarken el yamuk duruyordu</h3>
+  <p>El kapüşonun dışına çıkmıştı ama yan ve eğri duruyordu. Artık el önkolla aynı çizgide, avucu öne dönük. Ön kol da biraz daha az bükülüyor (50°).</p>
+  <div class="shots">
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k6_selam.jpg" alt="Selam"><figcaption>Menüdeki figür: el düz, avuç öne bakıyor, kapüşonun dışında.</figcaption></figure>
+  </div>
+
+  <h3>4 · Yüksek ayarda ekran kartı ısınıyordu</h3>
+  <p>En olası sebep: V-Sync açıkken 144 Hz ya da daha hızlı bir monitörde oyun saniyede 144'ten fazla kare çiziyordu. Ayarlara <b>FPS sınırı</b> eklendi (30, 60, 90, 120, 144, sınırsız; varsayılan 60). Sınır monitörün hızından düşükse V-Sync yerine o geçerli. Yüksek ayar biraz da hafifletildi: gölge katmanı 4'ten 3'e indi. Daha derin optimizasyonu arkadaşın yapacak.</p>
+
+  <h3>5 · Dükkânda kalan parçalar</h3>
+  <p>Pencerenin arkasındaki odanın tavanından koyu üçgenler sarkıyordu. Bunlar dükkân modelinin kendi iç yüzleriydi; pencere kesiği sadece camın olduğu yeri siliyordu. Artık odanın kapladığı alandaki bütün yüzler kesiliyor.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k6_dukkan_once.jpg" alt="Önce"><figcaption>Tavandan sarkan koyu parçalar.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k6_dukkan_sonra.jpg" alt="Sonra"><figcaption>Temiz oda.</figcaption></figure>
+  </div>
+
+  <h3>6 · Yeni satıcı, tabelalar, kapı ve kamp evi</h3>
+  <p>Eski satıcı amcanın modeli bozuktu, kamptaki tabelalar ve yapılar da oyuncak stiline uymuyordu. Antigravity'ye dördünün konseptini çizdirdim, Hyper3D modelleri üretti. Tabelaların yazıları artık bal rengi ahşabın üstünde lacivert. Kamp kapısında ayrı bir ampul şeridi yok, ışık modelin kendi fenerlerinden geliyor.</p>
+  <div class="shots">
+    <figure><img src="media/k6_konseptler.jpg" alt="Konseptler"><figcaption>Antigravity konseptleri: satıcı, tabela, kapı, kamp evi.</figcaption></figure>
+    <figure><img src="media/k6_satici.jpg" alt="Satıcı"><figcaption>Yeni satıcı, SATIŞ tabelasının yanında.</figcaption></figure>
+    <figure><img src="media/k6_kapi.jpg" alt="Kapı"><figcaption>KUZEY-7 İSTASYONU kapısı, iki fenerle.</figcaption></figure>
+    <figure><img src="media/k6_kamp_evi.jpg" alt="Kamp evi"><figcaption>Oyuncak kamp evi.</figcaption></figure>
+    <figure><img src="media/k6_tabela.jpg" alt="Tabela"><figcaption>BUZ TESLİM tabelası.</figcaption></figure>
+    <figure><img src="media/k6_kuzey7.jpg" alt="Çit tabelası"><figcaption>Çitteki boş tabelanın yerinde artık "KUZEY-7" yazıyor.</figcaption></figure>
+  </div>
+
+  <h3>7 · Merdivenin sadece bir kısmında kar vardı</h3>
+  <p>Kar, ahşabın en üst yüzüne yağıyor. Galerinin içindeki merdivende üst basamaklar üstü açık sayılıp karlanıyor, alttakiler karlanmıyordu. Galeri bir iç mekân olduğu için artık oradaki hiçbir yüzeye kar yağmıyor.</p>
+  <div class="shots">
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k6_galeri_kar.jpg" alt="Galeri"><figcaption>Galeri merdiveni baştan sona temiz ahşap.</figcaption></figure>
+  </div>
+
+  <h3>Yapılamayan / doğrulanmayan</h3>
+  <ul>
+    <li><b>Renkler ve düşme iki bilgisayarda denenmedi.</b> Tek makinede, sahte bir uzak oyuncu koyarak denendi. Lütfen arkadaşınla tekrar dene.</li>
+    <li><b>Ekran kartı ısınması</b> arkadaşının bilgisayarında ölçülmedi; FPS sınırının sorunu çözüp çözmediği onun testine bağlı.</li>
+    <li>Build açılıp kapatılırken Sıraç'ın bilgisayarı mavi ekran verdi (0xBE). Build'in zipi yeniden oluşturulup açılabildiği kontrol edildi.</li>
+  </ul>
+
+  <h3>Kullanılanlar</h3>
+  <p>Unity 6 (sahne kurucu, oyun modunda kamera çekimleri), Antigravity (4 konsept), Hyper3D Rodin (4 model), ffmpeg. Kod commit'i <code>c93b2ce</code>.</p>
+</div></section>
 
 <!-- ============ KAYIT 5 ============ -->
 <section class="board" id="k5"><div class="clip"></div><div class="paper">
