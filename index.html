@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thaw Crew · İstasyon Günlüğü</title>
+<style>
+  @font-face { font-family: "Rammetto"; src: url("fonts/RammettoOne-Regular.ttf"); }
+  @font-face { font-family: "Mali"; src: url("fonts/Mali-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Mali"; src: url("fonts/Mali-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Kalam"; src: url("fonts/Kalam-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Kalam"; src: url("fonts/Kalam-Bold.ttf"); font-weight: 700; }
+  :root {
+    --navy: #1c2740; --navy-deep: #0f1626; --ink: #1e2a44; --ink-soft: #5a6982;
+    --snow: #f5f8fc; --snow-edge: #b0c0d6; --wood: #855733; --wood-dark: #563821;
+    --rust: #c8443a; --orange: #e8862a; --ice: #96d7ff; --rule: #d6e3f2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font-family: "Mali", sans-serif; font-weight: 600; font-size: 17px; line-height: 1.55;
+    background-color: var(--navy);
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+  }
+  a { color: inherit; }
+
+  /* The plank over the station door */
+  .plank {
+    max-width: 980px; margin: 48px auto 18px; padding: 26px 34px 22px; text-align: center;
+    background: var(--wood-dark); border-radius: 16px; border-bottom: 8px solid #3b2616;
+    box-shadow: 0 14px 0 -6px rgba(0,0,0,0.25); position: relative;
+  }
+  .plank::before, .plank::after { content: ""; position: absolute; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: var(--navy); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.3); }
+  .plank::before { left: 18px; } .plank::after { right: 18px; }
+  .plank h1 { font-family: "Rammetto"; font-weight: 400; font-size: clamp(42px, 7vw, 76px); color: var(--snow); margin: 0; letter-spacing: 1px; line-height: 1.05; }
+  .plank p { font-family: "Rammetto"; color: var(--snow); opacity: 0.85; margin: 6px 0 0; font-size: 18px; letter-spacing: 2px; }
+  .intro { max-width: 760px; margin: 0 auto 40px; color: var(--snow-edge); text-align: center; font-size: 16px; padding: 0 20px; }
+  .intro b { color: var(--snow); }
+
+  /* Index of entries: luggage tags on a string */
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0 auto 50px; max-width: 980px; padding: 0 16px; }
+  .tags a {
+    text-decoration: none; background: var(--snow); color: var(--ink); font-weight: 700; padding: 8px 16px 8px 34px;
+    border-radius: 6px 12px 12px 6px; position: relative; transform: rotate(-1.5deg); border-bottom: 4px solid var(--snow-edge);
+  }
+  .tags a:nth-child(even) { transform: rotate(1.2deg); }
+  .tags a::before { content: ""; position: absolute; left: 11px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px var(--snow-edge); }
+  .tags a:hover { border-bottom-color: var(--orange); }
+
+  /* A clipboard per entry */
+  .board {
+    max-width: 1060px; margin: 0 auto 70px; padding: 64px 22px 26px; position: relative;
+    background: var(--wood); border-radius: 26px; border-bottom: 10px solid var(--wood-dark);
+  }
+  .board:nth-of-type(odd) { transform: rotate(-0.4deg); } .board:nth-of-type(even) { transform: rotate(0.35deg); }
+  .clip { position: absolute; top: -20px; left: 50%; width: 220px; margin-left: -110px; height: 62px; background: #375c7a; border-radius: 16px 16px 6px 6px; border-bottom: 5px solid #24405a; }
+  .clip::after { content: ""; position: absolute; left: 50%; top: 16px; width: 130px; margin-left: -65px; height: 16px; border-radius: 9px; border: 4px solid var(--navy); }
+  .paper {
+    background-color: var(--snow); border-radius: 8px; padding: 30px 40px 34px 62px; position: relative;
+    background-image: linear-gradient(90deg, transparent 44px, rgba(200,68,58,0.45) 44px, rgba(200,68,58,0.45) 46px, transparent 46px),
+                      repeating-linear-gradient(180deg, transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px);
+  }
+  .form-head { font-size: 13px; letter-spacing: 1.5px; color: var(--ink-soft); border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .paper h2 { font-family: "Rammetto"; font-weight: 400; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; margin: 4px 0 10px; color: var(--ink); }
+  .lede { font-family: "Kalam"; font-size: 21px; color: var(--ink); margin: 0 0 18px; }
+  .paper h3 { font-family: "Mali"; font-weight: 700; font-size: 14px; letter-spacing: 2.5px; color: var(--ink-soft); margin: 30px 0 10px; text-transform: uppercase; }
+  .paper h4 { font-family: "Kalam"; font-weight: 700; font-size: 24px; margin: 22px 0 4px; color: var(--ink); }
+  .paper p, .paper li { margin: 0 0 8px; }
+  .paper ul { padding-left: 20px; margin: 4px 0 10px; }
+  .paper li::marker { color: var(--orange); }
+  .note { font-family: "Kalam"; font-size: 19px; color: var(--ink-soft); }
+  code { font-family: Consolas, monospace; font-size: 14px; background: #e8eef6; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+
+  /* Photos taped onto the page */
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 14px 0 8px; }
+  .shots.one { grid-template-columns: 1fr; }
+  figure { margin: 0; background: #fff; padding: 10px 10px 12px; border-bottom: 6px solid var(--snow-edge); position: relative; transform: rotate(-0.6deg); }
+  .shots figure:nth-child(even) { transform: rotate(0.7deg); }
+  figure::before { content: ""; position: absolute; top: -10px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: rgba(239,230,210,0.85); transform: rotate(-2deg); }
+  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 2px; background: #dfe8f3; }
+  figcaption { font-family: "Kalam"; font-size: 17px; color: var(--ink-soft); margin-top: 8px; line-height: 1.35; }
+  .stamp { position: absolute; top: 18px; left: 18px; z-index: 2; font-family: "Rammetto"; font-size: 15px; letter-spacing: 1px; padding: 2px 10px 0; border: 3px solid currentColor; border-radius: 6px; transform: rotate(-6deg); background: rgba(245,248,252,0.88); }
+  .stamp.once { color: var(--ink-soft); } .stamp.sonra { color: var(--rust); }
+
+  /* Done / not done / used */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 28px; }
+  .box { border: 2px dashed var(--snow-edge); border-radius: 10px; padding: 12px 16px 6px; background: rgba(255,255,255,0.55); }
+  .box h3 { margin-top: 2px; }
+  .box.not { border-color: rgba(200,68,58,0.55); }
+  .box.not h3 { color: var(--rust); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+  .chip { font-weight: 700; font-size: 14px; padding: 4px 12px 3px; border-radius: 999px; background: var(--navy); color: var(--snow); border-bottom: 3px solid var(--navy-deep); }
+  .chip.o { background: var(--orange); border-bottom-color: #b35c14; }
+  .chip.r { background: var(--rust); border-bottom-color: #8e2c24; }
+  .commit { font-family: Consolas, monospace; font-size: 13px; color: var(--ink-soft); }
+
+  footer { text-align: center; color: var(--snow-edge); font-family: "Kalam"; font-size: 18px; padding: 10px 20px 60px; }
+  @media (max-width: 640px) { .paper { padding: 22px 18px 24px 34px; background-image: linear-gradient(90deg, transparent 22px, rgba(200,68,58,0.45) 22px, rgba(200,68,58,0.45) 24px, transparent 24px), repeating-linear-gradient(180deg, transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px); } .board { padding: 54px 10px 18px; } }
+</style>
+</head>
+<body>
+
+<header class="plank">
+  <h1>THAW CREW</h1>
+  <p>KUZEY-7 · İSTASYON GÜNLÜĞÜ</p>
+</header>
+<p class="intro">Claude'un oyunda yaptığı her işin kaydı: <b>ne yapıldı</b>, <b>ne yapılamadı</b> ve <b>neler kullanıldı</b>. Her kayıt oyunun içinden çekilmiş fotoğraf ve videolarla. En yeni kayıt en üstte.</p>
+
+<nav class="tags">
+  <a href="#k5">16.12 · Playtest düzeltmeleri</a>
+  <a href="#k4">16.12 · Lobi ve yükleme ekranı</a>
+  <a href="#k3">16.12 · Arayüz ve menü odası</a>
+  <a href="#k2">16.12 · Karakter, kayma, emote</a>
+  <a href="#k1">15.12 · Asansörsüz kuyu</a>
+</nav>
+
+<!-- ============ KAYIT 5 ============ -->
+<section class="board" id="k5"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 5</span><span>16.12.2026 · 20:40</span></div>
+  <h2>Sıraç'ın playtest listesi: dokuz madde</h2>
+  <p class="lede">Oyunu oynayıp ekran görüntüsüyle gelen dokuz şikâyet. Her birinin önce ve sonra hâli aşağıda, ikisi de oyunun içinden çekildi.</p>
+
+  <h3>1 · Merdivenden buzun içi görünüyordu</h3>
+  <p>Galeri merdiveninden buza bakınca kuyudaki bütün eşyalar camın arkasından okunuyordu. Önce derinlik dokusunun bozuk olduğunu düşündüm, renkli bir hata ayıklama çıktısıyla kontrol ettim: derinlik doğruydu, buz 4 metre kalın ölçülüyordu. Asıl sebep, cam tarafındaki yüzün bilerek %15 saydam bırakılmış olmasıydı; uzak eşyaları soldurma kuralı da o yüzü atlıyordu. Artık 1,5 metreden kalın buz her yüzden tamamen opak. Yüzeye yarım metre yakın bir eşya hâlâ hafif bir gölge olarak seçiliyor: orayı kaz diye ipucu.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_buz_once.jpg" alt="Önce"><figcaption>Merdivenden: fenerler, sandıklar, her şey buzun içinden okunuyor.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_buz_sonra.jpg" alt="Sonra"><figcaption>Aynı yer: buz düz lacivert. Sadece cama yaslanmış bir fener hafifçe seçiliyor.</figcaption></figure>
+  </div>
+
+  <h3>2 · Merdiven boşluğu</h3>
+  <p>Bunu daha önce de söylemiştin, ilk düzeltme yetmemişti. Sebebi plandaydı: 9 metrelik üç kısa kat galerinin sadece batı yarısını dolduruyordu, doğu ucu tepeden dibe boş bir kuyu olarak kalıyordu ve üstü bir güverteyle kapatılmıştı. Aşağıdan bakınca o güvertenin altı ve boşluk görünüyordu. Yamamak yerine merdiveni baştan çizdim: artık <b>iki uzun kat</b> var, ikisi de galerinin boyunu baştan sona kaplıyor, aralarında doğu ucunda -9 metrede tek bir sahanlık. Eğim her yerde 34°.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_merdiven_once.jpg" alt="Önce"><figcaption>Senin ekran görüntün: yukarıda havada asılı bir sahanlık ve arkasında boşluk.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_merdiven_sonra.jpg" alt="Sonra"><figcaption>Birinci katın ortası: merdiven tepeden sahanlığa kesintisiz iniyor.</figcaption></figure>
+    <figure><img src="media/k5_merdiven_dip.jpg" alt="Dipten"><figcaption>Galerinin dibinden yukarıya: ikinci kat da duvar boyunca uzanıyor, boşluk yok.</figcaption></figure>
+    <figure><img src="media/k5_galeri_ust.jpg" alt="Yukarıdan"><figcaption>Yukarıdan: kuyunun doğu ucundaki güverte kalktı.</figcaption></figure>
+  </div>
+
+  <h3>3 · Kazmayı tutan kol mavi kalıyordu</h3>
+  <p>Karakterin yeşil olsa bile birinci şahıs kolu maviydi. Kolun rengi sadece açılışta bir kere boyanıyordu, lobide renk seçildikten sonra güncellenmiyordu. Artık rengin her değiştiğinde kol, eldiven ve tırmanma eli yeniden boyanıyor.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_kol_once.jpg" alt="Önce"><figcaption>Karakter yeşil, kol mavi.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_kol_sonra.jpg" alt="Sonra"><figcaption>Yeşil parka, yeşil kol.</figcaption></figure>
+  </div>
+
+  <h3>4 · El sallarken el kapüşonun içine giriyordu</h3>
+  <p>Eski selamda kol dümdüz yukarı kalkıyordu, el de gözlüğün ve kapüşonun içinden geçiyordu. Yeni pozda kol yana ve biraz öne açılıyor, dirsek bükülüyor, el omuz hizasının üstünde başın yanında sallanıyor; baş da hafifçe yana eğiliyor. Oyundaki karakterlerle menüdeki figür artık aynı pozu kullanıyor.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_selam_once.jpg" alt="Önce"><figcaption>El gözlüğün üstünde, kapüşonun içinde.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_selam_sonra.jpg" alt="Sonra"><figcaption>El başın yanında, kapüşonun dışında.</figcaption></figure>
+  </div>
+
+  <h3>5 · Menüdeki karakter, tabela, renk, kalem</h3>
+  <ul>
+    <li><b>Karakter:</b> Masanın arkasında cüce gibi duruyordu. Şimdi sandalyeye oturuyor, ön planda ve tam görünüyor. Yukarıdan sadece ona vuran sıcak bir spot ışığı var, o yüzden rengi arkada sönük kalmıyor, lobi panosunun yanında da fark ediliyor.</li>
+    <li><b>Tabela:</b> Eski "THAW CREW" plakası düz bir yapıştırma gibi duruyordu. Yerine iki iple tavana asılmış, krem çerçeveli lacivert ahşap bir pano geldi. Harfler şablonla boyanmış gibi her biri hafif kayık ve eğik.</li>
+    <li><b>Kalem:</b> Panonun sağındaki kalem kaldırıldı.</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_kalem_once.jpg" alt="Önce"><figcaption>Senin ekran görüntün: panonun sağında kalem.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_kalem_sonra.jpg" alt="Sonra"><figcaption>Kalem yok. Oturan figür panonun yanında ışıkta.</figcaption></figure>
+    <figure><img src="media/k5_menu_sonra.jpg" alt="Menü"><figcaption>Yeni ana menü: asılı pano, sandalyedeki Kaşif.</figcaption></figure>
+  </div>
+
+  <h3>6 · Denge bozulma (kayma) animasyonu</h3>
+  <p>Her sert duruşta tetikleniyor ve kafayı çok sallıyordu. Artık sadece buzda en az 1,2 saniye koşup aniden durunca, o zaman da yaklaşık üçte bir ihtimalle oluyor ve arada en az 12 saniye geçiyor. Sallanma tek ve yumuşak bir yay: kafa 4° yana, 2,5° öne gidip geri geliyor. Yön her seferinde rastgele.</p>
+
+  <h3>7 · Sokak lambaları</h3>
+  <p>Eski lamba, şapka takmış kahverengi bir koni gibiydi. Antigravity'ye menü odasındaki oyuncak lambayla aynı tarzda bir konsept çizdirdim, Hyper3D bundan modeli üretti: lacivert direk, bal rengi ahşap kaide, kar başlıklı pas kırmızısı fener ve direkte küçük bir levha. Fener kuyunun üstüne sarkıyor, ışığı da eskisi gibi kuyuya vuruyor.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_lamba_once.jpg" alt="Önce"><figcaption>Senin ekran görüntün: kahverengi koni, melon şapka.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_lamba_sonra.jpg" alt="Sonra"><figcaption>Kuyunun kuzey kenarında yeni lambalar.</figcaption></figure>
+    <figure><img src="media/k5_lamba_konsept.jpg" alt="Konsept"><figcaption>Antigravity'nin konsepti. Model buna sadık çıktı.</figcaption></figure>
+  </div>
+
+  <h3>8 · Telsiz kulübesinin dışı</h3>
+  <p>Dışarıdan düz kırmızı bir sandık gibiydi: koyu köşe dikmeleri, kapı duvarını çaprazlama kesen bir tahta ve penceresiz, gölgede kalan bir batı duvarı vardı. Şimdi köşelerde ve saçakta krem pervazlar var. Batı ve kuzey duvarlarında ışığı yanan, lacivert panjurlu pencereler var. Çapraz tahta kalktı.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k5_kulube_once.jpg" alt="Önce"><figcaption>Çapraz tahta, kör batı duvarı.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k5_kulube_sonra.jpg" alt="Sonra"><figcaption>Krem pervaz, panjurlu pencere.</figcaption></figure>
+    <figure><img src="media/k5_kulube_arka.jpg" alt="Arka"><figcaption>Arkadan: iki duvarda da yanan pencere.</figcaption></figure>
+  </div>
+
+  <h3>9 · Bu site</h3>
+  <p>Günlük artık internette, arkadaşların da bağlantıyla açabiliyor. Kayıtlar silinmiyor, her yeni kayıt en üste ekleniyor; aşağı indikçe nereden nereye gelindiği görünüyor.</p>
+
+  <div class="cols">
+    <div class="box"><h3>Yapıldı ve doğrulandı</h3><ul>
+      <li>Buz, kol rengi, merdiven: oyunda yürüyerek, ekran görüntüsüyle.</li>
+      <li>El sallama ve oturan figür: menüde renk değiştirerek.</li>
+      <li>Lamba ve kulübe: sahneden çekilen görüntülerle. Sahnede havada kalan nesne yok.</li>
+      <li>Build alındı, menü hatasız açıldı. GitHub'a gönderildi.</li></ul></div>
+    <div class="box not"><h3>Yapılamadı / doğrulanamadı</h3><ul>
+      <li>Kayma rastgele tetiklendiği için ekranda yakalayamadım. Kod derleniyor ama hissini senin denemen gerek.</li>
+      <li>İki oyunculu test yine yapılamadı (lobi, renklerin karşı tarafta görünmesi).</li>
+      <li>Kulübenin batı duvarı gölgede hâlâ ön yüzden koyu görünüyor. Bu ışıktan kaynaklanıyor, boyayı değiştirmedim.</li>
+      <li>Merdiveni Codex/Antigravity'ye yeniden planlatmadım. Sorun bir yerde tıkanmadı, sebebi belliydi.</li></ul></div>
+  </div>
+  <h3>Kullanılanlar</h3>
+  <div class="chips"><span class="chip">Unity 6 · URP shader</span><span class="chip o">Hyper3D Rodin · lamba</span><span class="chip o">Antigravity · lamba konsepti</span><span class="chip">Unity MCP · oyun içi test</span><span class="chip r">ffmpeg</span><span class="chip">GitHub Pages</span></div>
+  <p class="commit">commit 23b0e63 · 14985b0</p>
+</div></section>
+
+<!-- ============ KAYIT 4 ============ -->
+<section class="board" id="k4"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 4</span><span>16.12.2026 · 16:30</span></div>
+  <h2>Ekip lobisi, yükleme ekranı, menü odası bitti</h2>
+  <p class="lede">Artık herkes oyuna girmeden önce aynı panonun başında toplanıyor, rengini seçiyor ve "hazırım" diyor.</p>
+
+  <h3>Lobi</h3>
+  <p>Eskiden sunucu açan oyuna anında giriyordu, katılan da arkasından düşüyordu. Şimdi sunucu açan da katılan da önce <b>EKİP</b> panosunda toplanıyor:</p>
+  <ul>
+    <li>Dört kanal, her oyuncunun yanında parka renginin lekesi, kaptanın yanında <b>KAPTAN</b> etiketi, hazır olanlarda kırmızı <b>HAZIR</b> damgası.</li>
+    <li>Herkes altı renkten boş olanı seçiyor; başkasının giydiği renk soluk görünüyor ve seçilemiyor. Seçtiğin renk sonraki oyunlarda da kalıyor.</li>
+    <li>Diğerleri <b>HAZIRIM</b>'a basıyor, kaptan herkes hazırken <b>BAŞLAT</b>'a basıyor ve herkes aynı anda kuyuya iniyor.</li>
+    <li>Oyun başladıktan sonra katılan biri, eskisi gibi doğrudan oyuna giriyor.</li>
+  </ul>
+  <p>Hepsi Steam lobisinin kendi "üye verisi" ile çalışıyor: renkler, hazır damgaları ve başlatma Steam üzerinden herkese otomatik dağılıyor, oyuna yeni bir ağ mesajı eklenmedi.</p>
+  <div class="shots">
+    <figure><img src="media/lobi.jpg" alt="Lobi panosu"><figcaption>Gerçek bir Steam lobisi: kaptan sensin, HAZIR damgası, altı renk ve BAŞLAT.</figcaption></figure>
+    <figure><video src="media/lobby.mp4" autoplay muted loop playsinline controls></video><figcaption>Renk değiştirince arkadaki figür de yeni rengi giyip el sallıyor.</figcaption></figure>
+  </div>
+
+  <h3>Menü odasındaki Kaşif</h3>
+  <p>Renk seçerken karakterini görebilmen için menü odasında masanın ucunda senin renginde bir Kaşif duruyor. Renk değişince yeni parkayı giyip el sallıyor.</p>
+  <div class="shots">
+    <figure><video src="media/figure.mp4" autoplay muted loop playsinline controls></video><figcaption>Yeşilden sarıya, sonra kırmızıya: her değişimde selam.</figcaption></figure>
+  </div>
+
+  <h3>Yükleme ekranı</h3>
+  <p>Oyun artık küçük bir "Boot" sahnesiyle açılıyor. Önce yükleme ekranı çiziliyor, kamp arkada yükleniyor; donmuş siyah pencere yerine şunlar görünüyor: kampın oyundan çekilmiş bir görüntüsü, THAW CREW yazısı, dönen bir ipucu ve dolan bir buz çubuğu. "Kaydet ve ana menü" de aynı ekranla dönüyor. İpuçları sekiz dile çevrildi.</p>
+  <div class="shots">
+    <figure><video src="media/loading.mp4" autoplay muted loop playsinline controls></video><figcaption>Oyunun ilk saniyeleri: yükleme ekranı, sonra menü odası.</figcaption></figure>
+    <figure><img src="media/yukleme_arka.jpg" alt="Yükleme ekranı arka planı"><figcaption>Arka plan ayrı bir çizim değil, oyunun kendisinden çekiliyor; kamp değişince o da değişir.</figcaption></figure>
+  </div>
+
+  <h3>Menü odasının son parçaları</h3>
+  <p>Kapı (lombozlu), kitap rafı ve zikzak desenli halı da oyuncak stilinde yeniden yapıldı. Böylece odadaki her şey aynı dünyadan.</p>
+  <div class="shots one">
+    <figure><img src="media/konsept2.jpg" alt="Kapı, raf, halı konseptleri"><figcaption>Antigravity'nin çizdiği konseptler; Hyper3D bunlardan model üretti.</figcaption></figure>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h3>Yapıldı ve doğrulandı</h3><ul>
+      <li>Lobi gerçek bir Steam lobisinde açıldı, renk değişimi anında listeye ve figüre yansıdı.</li>
+      <li>Build'den açıldığında Boot sahnesi, yükleme ekranı ve menü geldi, hata kaydı temiz.</li>
+      <li>Build 0 hata, GitHub'a gönderildi.</li></ul></div>
+    <div class="box not"><h3>Yapılamadı / doğrulanamadı</h3><ul>
+      <li>İkinci bir oyuncuyla test edilemedi: başka bir makineden katılma, HAZIR damgası ve BAŞLAT'ın herkese gitmesi henüz denenmedi.</li>
+      <li>Oyuna başlarken kuyu hazırlanırken olan kısa takılmaya yükleme ekranı koymadım; ağ senkronunu riske atmamak için.</li>
+      <li>Yükleme ekranı editörde yaklaşık bir saniye görünüyor; yavaş makinelerde daha uzun kalır.</li></ul></div>
+  </div>
+  <h3>Kullanılanlar</h3>
+  <div class="chips"><span class="chip">Unity 6 · UI Toolkit</span><span class="chip">Steamworks lobi verisi</span><span class="chip o">Hyper3D Rodin · 3 model</span><span class="chip o">Antigravity · 3 konsept</span><span class="chip r">ffmpeg</span><span class="chip">Unity MCP</span></div>
+  <p class="commit">commit 0c15a37</p>
+</div></section>
+
+<!-- ============ KAYIT 3 ============ -->
+<section class="board" id="k3"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 3</span><span>16.12.2026 · 16:00</span></div>
+  <h2>Arayüz ve ana menü odası</h2>
+  <p class="lede">İstek: "Oyunun tarzına uymayan her şeyi bul ve düzelt." İki dış göz ayrı ayrı baktı, ikisi de aynı yerleri gösterdi.</p>
+  <p>Arayüzün on iki ekranını otomatik çeken bir araç yazdım ve görüntüleri hem <b>Antigravity (Gemini)</b> hem <b>Codex (gpt-6.3-astra)</b> ile değerlendirttim. Ortak bulgular: ana menü odasının eski köşeli modelleri, hazır Unity kaydırma çubukları, <code>[x]</code> kutuları, ince kaydırıcılar, kare <code>&lt;</code> <code>&gt;</code> düğmeleri ve ekrandan taşan tuşlar sayfası.</p>
+
+  <h4>Ana menü odası</h4>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/menu_once.jpg" alt="Önce"><figcaption>Eski düz, köşeli modeller; barometre saat gibi okunuyordu.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/menu_sonra.jpg" alt="Sonra"><figcaption>Monitör, telsiz, masa, sandalye, lamba, barometre, kapı, raf, halı: hepsi oyuncak. Etiketlerin ipleri krem halat.</figcaption></figure>
+  </div>
+  <div class="shots one"><figure><img src="media/konsept1.jpg" alt="Konseptler"><figcaption>Odanın konseptleri. Her biri önce çizildi, sonra Hyper3D'de modele döndü.</figcaption></figure></div>
+
+  <h4>Formlar</h4>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/ayar_once.jpg" alt="Ayarlar önce"><figcaption>İnce gri kaydırıcılar, kare ok kutuları.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/ayar_sonra.jpg" alt="Ayarlar sonra"><figcaption>Turuncu yuvarlak düğmeler, telsiz düğmesi gibi lacivert oklar.</figcaption></figure>
+    <figure><span class="stamp once">ÖNCE</span><img src="media/tus_once.jpg" alt="Tuşlar önce"><figcaption>15 tuşla pano ekrandan taşıyordu.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/tus_sonra.jpg" alt="Tuşlar sonra"><figcaption>İki sütun, krem tuş kapakları.</figcaption></figure>
+    <figure><span class="stamp once">ÖNCE</span><img src="media/basarim_once.jpg" alt="Başarımlar önce"><figcaption>Yazıyla [x], gri Windows kaydırma çubuğu.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/basarim_sonra.jpg" alt="Başarımlar sonra"><figcaption>Kırmızı damgalı kutular, ince mürekkep çubuğu.</figcaption></figure>
+  </div>
+
+  <h4>Ekran kartı %90-95</h4>
+  <p>Ölçtüm: monitör 4K ve 144 Hz. Unity editörde VSync'i Game view'a uygulamıyor, oyun 4K'da sınırsız çiziliyordu (~110 FPS'te kart doluyordu). Bu zararlı değil ama gereksizdi: editörde 60 FPS sınırı koydum, oyun penceresi arka plandayken de 30 FPS'e iniyor. Build'de VSync zaten açık.</p>
+
+  <div class="cols">
+    <div class="box"><h3>Yapıldı ve doğrulandı</h3><ul>
+      <li>Önce/sonra ekranları yeniden çekildi; Antigravity ikinci kez baktı, altı ekranın beşi "iyileşti" dedi.</li>
+      <li>FPS sınırı oyunda ölçüldü: hedef 144 iken 110, editörde artık 60.</li></ul></div>
+    <div class="box not"><h3>Yapılamadı</h3><ul>
+      <li>Oyun içi ekran (para kartı, alet kutuları) yalnızca köşe ve kenar düzeltmesi aldı, büyük bir yeniden tasarım değil.</li>
+      <li>Kaydırılan listelerin sonunda yarım görünen satır kaldı: liste devam ettiği için bilerek bırakıldı.</li></ul></div>
+  </div>
+  <h3>Kullanılanlar</h3>
+  <div class="chips"><span class="chip o">Antigravity · inceleme + 6 konsept</span><span class="chip r">Codex · gpt-6.3-astra</span><span class="chip o">Hyper3D · 6 model</span><span class="chip">UI Toolkit · USS</span></div>
+  <p class="commit">commit 824db77</p>
+</div></section>
+
+<!-- ============ KAYIT 2 ============ -->
+<section class="board" id="k2"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 2</span><span>16.12.2026 · 15:40</span></div>
+  <h2>Karakter yeniden, buzda kayma, yeni emote'lar</h2>
+  <p class="lede">Yüz yakından köşeli ve lekeliydi. Model en yüksek kalitede yeniden üretildi.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/yuz_once.jpg" alt="Eski yüz"><figcaption>Düz üçgenli kürk ve yanaklar, kürkte koyu çizikler, basamaklı ağız.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/karakter_yeni.jpg" alt="Yeni karakter"><figcaption>50 bin üçgen: yumuşak kürk, parıltılı gözler, gri-mavi pantolon.</figcaption></figure>
+  </div>
+  <p>İlk yüksek kalite denemesi gözleri donuk ovallere, camları metalik aynaya ve pantolonu mont mavisine çevirmişti (o zaman takım rengi pantolonu da boyardı). O sürümü kullanmadım, ayarı değiştirip bir kez daha ürettim.</p>
+  <div class="shots">
+    <figure><img src="media/karakter_oyunda.jpg" alt="Dört renk"><figcaption>Oyunda dört takım rengi; gözlük çerçevesi artık mont rengiyle beneklenmiyor.</figcaption></figure>
+    <figure><img src="media/emote.jpg" alt="Emote ve kayma"><figcaption>Selam, penguen, kar yüzmesi ve buzda kayma (kollar yel değirmeni).</figcaption></figure>
+    <figure><span class="stamp once">ÖNCE</span><img src="media/isitici_once.jpg" alt="Isıtıcı önce"><figcaption>Eldiven düz bir kürekti, ısıtıcının kabzası avucun önünde duruyordu.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/alet_tutus.jpg" alt="Alet tutuşu"><figcaption>Parmak kemikleri kıvrılıp yumruk oluyor; kabza ve kazma sapı yumruğun içinden geçiyor.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Yapıldı</h3><ul>
+      <li>Buzda hafif kayganlık; koşarken birden durunca kayma (kamera sallanıyor, ekip kolları dönerken görüyor).</li>
+      <li>Selam (4), Penguen (5), Kar yüzmesi (6) emote'ları; tuşlar ayarlardan değiştirilebilir.</li></ul></div>
+    <div class="box not"><h3>Doğrulanamadı</h3><ul>
+      <li>Kendi görüşündeki kayma kamerası klavyeyle denenmedi.</li>
+      <li>Kazma sallama animasyonu yumrukla ayrıca görüntülenmedi.</li></ul></div>
+  </div>
+  <h3>Kullanılanlar</h3>
+  <div class="chips"><span class="chip o">Hyper3D · 2 model + 1 iskelet</span><span class="chip">Unity Humanoid</span></div>
+  <p class="commit">commit 197e9ed · 5cd05f5</p>
+</div></section>
+
+<!-- ============ KAYIT 1 ============ -->
+<section class="board" id="k1"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 1</span><span>15.12.2026 · 00:55</span></div>
+  <h2>Asansörsüz kuyu</h2>
+  <p class="lede">Asansör tamamen kaldırıldı, köşe buzla doldu; kuyudan kazmayla tırmanarak çıkılıyor.</p>
+  <div class="shots one"><figure><img src="media/asansorsuz.jpg" alt="Asansörsüz kuyu"><figcaption>Kule, kafes ve düğmeler gitti; galerinin boş doğu ucu kapandı. Eski kayıtlarda o köşe ilk yüklemede kendiliğinden doluyor.</figcaption></figure></div>
+  <p>Aynı turda: eşyalar artık uzaktan ve karın arasından görünmüyor, ekip arkadaşlarının kafası bakış yönünü izliyor, ısıtıcı dışarıdan elde duruyor.</p>
+  <p class="commit">commit a4b4b81</p>
+</div></section>
+
+<footer>Kuzey-7 İstasyonu · bu günlük her işten sonra güncellenir.</footer>
+</body>
+</html>
