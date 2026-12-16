@@ -108,6 +108,7 @@
 <p class="intro">Claude'un oyunda yaptığı her işin kaydı: <b>ne yapıldı</b>, <b>ne yapılamadı</b> ve <b>neler kullanıldı</b>. Her kayıt oyunun içinden çekilmiş fotoğraf ve videolarla. En yeni kayıt en üstte.</p>
 
 <nav class="tags">
+  <a href="#k7">17.12 · Yeni tabela</a>
   <a href="#k6">16.12 · İki makineli test</a>
   <a href="#k5">16.12 · Playtest düzeltmeleri</a>
   <a href="#k4">16.12 · Lobi ve yükleme ekranı</a>
@@ -117,6 +118,36 @@
 </nav>
 
 <!-- ============ KAYIT 6 ============ -->
+<section class="board" id="k7"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 7</span><span>17.12.2026 · 00:30</span></div>
+  <h2>Tabelalar yeniden: asılı emaye levha, kabartma harfler</h2>
+  <p class="lede">Sıraç'a göre tabelalar ve üstlerindeki yazılar fazla basitti, satıcı da SATIŞ tabelasının içine girmişti. Codex ve Antigravity'ye danışıp ilk prototip olarak SATIŞ tabelasını baştan yaptım.</p>
+
+  <h3>1 · Ajanlar ne dedi</h3>
+  <p>Codex'in teşhisi: yazı tahtaya yapıştırılmış gibi duruyor (kalınlığı ve gölgesi yok), her istasyonda aynı tabela tekrar ediyor, SATIŞ tabelası satıcıdan bile büyük. Menüdeki asılı pano ise kendine ait bir grafik dili olduğu için iyi görünüyor: lacivert zemin, krem bordür, beyaz harf. Antigravity dört ayrı yön çizdi. Sıraç asılı levhayı (b) seçti; harfler kabartma 3D olacak, her istasyonun kendi simgesi olacak.</p>
+  <div class="shots">
+    <figure><img src="media/k7_yonler.jpg" alt="Dört yön"><figcaption>Antigravity'nin dört yönü: sandık üstü harfler, asılı levha, A tipi pano, emaye levha.</figcaption></figure>
+    <figure><img src="media/k7_konsept.jpg" alt="Yazısız konsept"><figcaption>Modele giden konsept: yazısız asılı levha, fener, para madalyonu.</figcaption></figure>
+  </div>
+
+  <h3>2 · Harfler Blender'da, her dil için ayrı</h3>
+  <p>Görsel üreten yapay zekâ Türkçe harf yazamıyor; konseptlerin hepsinde "SATIS" yazıyordu. Bu yüzden levha yazısız üretildi, harfleri ayrıca yaptım: Blender'ı arka planda çalıştıran küçük bir betik, oyunun tabela yazı tipinden kalın ve kenarı yuvarlatılmış 3D harfler çıkarıyor. 8 dilin her biri için ayrı bir parça. Oyunda dil değişince doğru parça takılıyor, uzun kelimeler levhaya sığacak kadar küçülüyor.</p>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k7_once.jpg" alt="Önce"><figcaption>Eski tahta tabela: satıcıdan büyük, yazı düz.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k7_sonra.jpg" alt="Sonra"><figcaption>Yeni asılı levha: kabartma krem harfler, yanan fener, satıcının yanında.</figcaption></figure>
+    <figure><img src="media/k7_diller.jpg" alt="Diller"><figcaption>Türkçe, Almanca, Fransızca: Ş, İ ve Ä doğru çıkıyor.</figcaption></figure>
+  </div>
+
+  <h3>Yapılamayan / doğrulanmayan</h3>
+  <ul>
+    <li>Diğer tabelalar (BUZ TESLİM, ERİME SUYU, KAMP EVİ, KUZEY-7, KOLEKSİYON) henüz eski halinde. Sıraç SATIŞ'ı beğenirse aynı dille yapılacak.</li>
+    <li>Yeni tabela build'de ve oyun modunda denenmedi, sadece editörde görüntüyle kontrol edildi.</li>
+  </ul>
+
+  <h3>Kullanılanlar</h3>
+  <p>Codex (gpt-6.3-astra, eleştiri), Antigravity (5 konsept), Hyper3D Rodin (levha modeli), Blender 5.3 (komut satırından, harf parçaları), Unity 6. Kod commit'leri <code>52a487d</code>, <code>fe53871</code>.</p>
+</div></section>
+
 <section class="board" id="k6"><div class="clip"></div><div class="paper">
   <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 6</span><span>16.12.2026 · 23:10</span></div>
   <h2>İki bilgisayarla ilk test: renkler, düşme, oyuncak kamp</h2>
