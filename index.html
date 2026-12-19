@@ -108,6 +108,7 @@
 <p class="intro">Claude'un oyunda yaptığı her işin kaydı: <b>ne yapıldı</b>, <b>ne yapılamadı</b> ve <b>neler kullanıldı</b>. Her kayıt oyunun içinden çekilmiş fotoğraf ve videolarla. En yeni kayıt en üstte.</p>
 
 <nav class="tags">
+  <a href="#k9">19.12 · Okunaklı harfler, denetim</a>
   <a href="#k8">17.12 · Bütün tabelalar</a>
   <a href="#k7">17.12 · Yeni tabela</a>
   <a href="#k6">16.12 · İki makineli test</a>
@@ -119,6 +120,48 @@
 </nav>
 
 <!-- ============ KAYIT 6 ============ -->
+<section class="board" id="k9"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 9</span><span>19.12.2026 · 13:40</span></div>
+  <h2>Okunaklı harfler, kalan tabelalar ve "AI işi gibi" görünen yerler</h2>
+  <p class="lede">Sıraç'a göre tabeladaki harfler sıkışıktı, okunmuyordu. Harf aralığı açıldı, kalan bütün tabelalar kabartma harfe geçti. Sonra kampın fotoğraflarını Codex (gpt-6.3-astra) ve Antigravity'ye ayrı ayrı gösterip "neresi AI yapımı gibi duruyor" diye sordum. İkisinin ortak bulduklarından ucuz olanları düzelttim.</p>
+
+  <h3>1 · Harf aralığı</h3>
+  <p>Blender betiğinde harf aralığı %18, kelime aralığı %60 açıldı; harf kenarındaki pah inceltildi ki harfler birbirine yapışık görünmesin. 13 kelime × 8 dil = 104 harf parçası yeniden üretildi.</p>
+  <div class="shots">
+    <figure><img src="media/k9_tabelalar_once.jpg" alt="Bütün tabelalar"><figcaption>Yeni aralıkla bütün tabelalar yakından (galeri levhaları ilk yerleşimde).</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k9_galeri.jpg" alt="Galeri"><figcaption>Galeri: GALERİ kemeri (iki yüz), KOLEKSİYON, ALBATROS · 1961 ve üç buz katmanı levhası. Harfler yıldız madalyanın altına indi.</figcaption></figure>
+  </div>
+
+  <h3>2 · Kapı ve dükkân</h3>
+  <p>Kapıdaki "KUZEY-7 İSTASYONU" tek satırda 25 cm'ye kadar küçülmek zorundaydı; şimdi iki satır: büyük KUZEY-7, altında İSTASYONU. Dükkânın DÜKKÂN yazısı da düz boyadan kabartmaya geçti.</p>
+  <div class="shots">
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k9_kapi.jpg" alt="Kapı tabelası"><figcaption>Kapı tabelası önden ve arkadan.</figcaption></figure>
+  </div>
+
+  <h3>3 · Denetim: iki ajanın ortak bulduğu</h3>
+  <ul>
+    <li><b>Tahtalardaki kar lekeleri:</b> modelin dokusuna gömülüydü, her karoda aynı leke tekrar edip meydanı dama tahtasına çeviriyordu. Lekeler dokudan silindi, yerlerine dokunun başka yerinden ahşap kopyalandı.</li>
+    <li><b>Kuyu kenarındaki testere dişleri:</b> 2 m'ye gerilen taş modelinin kar saçağıydı. Yerine yuvarlak köşeli taş bloklar geldi.</li>
+    <li><b>Renkler:</b> vişne kırmızısı variller pas rengine, kraliyet mavisi çadırlar soluk kutup mavisine çekildi. Turuncu yine yalnız kullanılabilen şeylerde.</li>
+    <li><b>Kar fazla parlaktı:</b> pozlama biraz kısıldı.</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="stamp once">ÖNCE</span><img src="media/k9_denetim_once.jpg" alt="Önce"><figcaption>Ajanlara gösterilen görüntüler.</figcaption></figure>
+    <figure><span class="stamp sonra">SONRA</span><img src="media/k9_denetim_sonra.jpg" alt="Sonra"><figcaption>Kuyu kenarı, meydan, kapı, dükkân ve genel bakış.</figcaption></figure>
+  </div>
+
+  <h3>Yapılamayan / doğrulanmayan</h3>
+  <ul>
+    <li>Tahta karolarındaki kar tümsekleri modelde kabartma olarak da var; renkleri gitti ama yakından bakınca hafif şişkinlik görünüyor.</li>
+    <li>Ajanların büyük önerileri yapılmadı: kamp yerleşimini kümelemek, ağaç ve dağ çeşitlemesi, buz teslim istasyonunu tek makineye dönüştürmek, kamp evinin boş arka yüzü, iki korkuluk sisteminin birleşmesi.</li>
+    <li>Oyunda gece yok; gece görünümü bu yüzden çekilmedi.</li>
+    <li>Yeni build (Builds/ThawCrew_test.zip) alındı ama oyun içinde oynanarak denenmedi; görüntüler editör kamerasından.</li>
+  </ul>
+
+  <h3>Kullanılanlar</h3>
+  <p>Codex gpt-6.3-astra ve Antigravity (görsel denetim, salt okuma), Blender 5.3 (harfler), Unity 6, fastsh. Kod commit'i <code>12e8bf0</code>.</p>
+</div></section>
+
 <section class="board" id="k8"><div class="clip"></div><div class="paper">
   <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 8</span><span>17.12.2026 · 13:45</span></div>
   <h2>Kampın bütün tabelaları aynı aileden</h2>
