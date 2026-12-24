@@ -108,6 +108,7 @@
 <p class="intro">Claude'un oyunda yaptığı her işin kaydı: <b>ne yapıldı</b>, <b>ne yapılamadı</b> ve <b>neler kullanıldı</b>. Her kayıt oyunun içinden çekilmiş fotoğraf ve videolarla. En yeni kayıt en üstte.</p>
 
 <nav class="tags">
+  <a href="#k13">24.12 · Arkadaşa katılınca kayıt korunuyor</a>
   <a href="#k12">20.12 · Daha hızlı ilerleme</a>
   <a href="#k11">20.12 · Sol üst levha</a>
   <a href="#k10">20.12 · Çadır, tahta, ağaç, gece</a>
@@ -121,6 +122,34 @@
   <a href="#k2">16.12 · Karakter, kayma, emote</a>
   <a href="#k1">15.12 · Asansörsüz kuyu</a>
 </nav>
+
+<!-- ============ KAYIT 13 ============ -->
+<section class="board" id="k13"><div class="clip"></div><div class="paper">
+  <div class="form-head"><span>KUZEY-7 İSTASYONU · FORM 7-C · KAYIT 13</span><span>24.12.2026 · 18:50</span></div>
+  <h2>Arkadaşına katılan artık kendi kaydını kaybetmiyor</h2>
+  <p class="lede">hibna oyunun tamamını denetledi ve en ağır sorundan başladı: arkadaşının kuyusuna katılan oyuncu menüye dönünce ya da sunucu kapanınca, ortak kuyu kendi kaydının üstüne yazılıyordu. Saatlerce kazılmış kuyu uyarısız gidiyordu.</p>
+  <ul>
+    <li><b>Ortak kuyu yalnız onu açanın kaydında:</b> katılan oyuncunun bilgisayarı o kuyuyu hiç kaydetmiyor. Kendi kuyusundayken arkadaşına geçenin kuyusu önce kaydediliyor.</li>
+    <li><b>Oturum bitti sayfası:</b> sunucu kapanınca oyun sessizce devam ediyordu. Şimdi kuyunun kimin kaydında olduğunu söyleyen bir form açılıyor, ANA MENÜ'ye götürüyor. 8 dilde.</li>
+    <li><b>Yedek kayıt:</b> her kayıt bir öncekini yedek olarak bırakıyor. Kayıt dosyası bozulursa oyun yedekten açılıyor.</li>
+    <li><b>Deneme:</b> aynı iki senaryo eski sürümde kaydı kaybetti, yenisinde korudu. Kesik, boş, sıfırla dolu ve eksik kayıt dosyası yedekten kurtarıldı.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="media/k13_once.jpg" alt="Önce"><figcaption>Önce: sunucu kapandı, ekranda hiçbir şey söylemiyor.</figcaption></figure>
+    <figure><img src="media/k13_sonra.jpg" alt="Sonra"><figcaption>Sonra: oturum bitti sayfası.</figcaption></figure>
+  </div>
+
+  <h3>Yapılamayan / doğrulanmayan</h3>
+  <ul>
+    <li>Gerçek iki bilgisayarla ve gerçek Steam'le denenmedi; iki oyun tek bilgisayarda, Steam'in yerini tutan bir test lobisiyle çalıştı.</li>
+    <li>Yedek yalnız bir kayıt geride (oyunda yaklaşık 30 saniye). Kuyunun belli yüzdelerinde ayrı kopya alınmıyor.</li>
+    <li>Kaydın kendisi de yedeği de okunamıyorsa ya da eski sürümdense oyun hâlâ yeni kuyu açıyor. Sıradaki iş bu.</li>
+    <li>Sunucu kapanınca oyunu bir başkası devralamıyor.</li>
+  </ul>
+
+  <h3>Kullanılanlar</h3>
+  <p>Unity 6, Python (iki oyunu birlikte süren test betikleri). Kod commit'i <code>eb32bce</code>.</p>
+</div></section>
 
 <!-- ============ KAYIT 12 ============ -->
 <section class="board" id="k12"><div class="clip"></div><div class="paper">
